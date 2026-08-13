@@ -29,6 +29,16 @@ export interface Entity {
   description: string;
 }
 
+export interface ExtractedEntity {
+  id: string;
+  type: Exclude<EntityType, "dreamer">;
+  name: string;
+  description: string;
+  status: "existing" | "new";
+  resolvedEntityId: string;
+  note: string;
+}
+
 export interface DreamEdge {
   source: string;
   target: string;

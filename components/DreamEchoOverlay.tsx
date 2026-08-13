@@ -3,13 +3,15 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Link2, MapPin, Sparkles, UserRound, X } from "lucide-react";
 import { dreams, demoScenario, formatChineseDate } from "@/lib/dream-data";
+import type { Entity } from "@/types/dream";
 
 type Props = {
   onOpenRelated: () => void;
   onClose: () => void;
+  sharedEntities: Entity[];
 };
 
-export function DreamEchoOverlay({ onOpenRelated, onClose }: Props) {
+export function DreamEchoOverlay({ onOpenRelated, onClose, sharedEntities }: Props) {
   const related = dreams.find((dream) => dream.id === demoScenario.echo.related_dream)!;
 
   return (
@@ -46,8 +48,12 @@ export function DreamEchoOverlay({ onOpenRelated, onClose }: Props) {
 
         <div className="shared-memory">
           <span>共同记忆</span>
-          <div><MapPin size={14} /> 海上的学校</div>
-          <div><UserRound size={14} /> 童年朋友</div>
+          {sharedEntities.length ? sharedEntities.map((entity) => (
+            <div key={entity.id}>
+              {entity.type === "place" ? <MapPin size={14} /> : <UserRound size={14} />}
+              {entity.name}
+            </div>
+          )) : <div className="no-shared-entity"><Sparkles size={14} /> 仅保留语义相似</div>}
         </div>
 
         <div className="similarity">

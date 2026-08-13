@@ -16,11 +16,9 @@ import {
   Background,
   BackgroundVariant,
   Controls,
-  MarkerType,
   ReactFlow,
   useNodesState,
   type Edge,
-  type Node,
   type ReactFlowInstance,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
@@ -32,12 +30,11 @@ import {
   edges,
   entities,
   newDreamerEdge,
-  newEdges,
-  newEntity,
 } from "@/lib/dream-data";
-import type { DemoStage, Dream, DreamEdge } from "@/types/dream";
+import type { DemoStage, Dream, DreamEdge, Entity } from "@/types/dream";
 import { DreamNode, type DreamFlowNode, type DreamNodeData } from "./DreamNode";
 import { EntityNode, type EntityFlowNode, type EntityNodeData } from "./EntityNode";
+import { FloatingEdge } from "./FloatingEdge";
 
 const initialPositions: Record<string, { x: number; y: number }> = {
   dreamer_johnson: { x: 710, y: 455 },
@@ -61,8 +58,7 @@ const initialPositions: Record<string, { x: number; y: number }> = {
 };
 
 const nodeTypes = { dream: DreamNode, entity: EntityNode };
-const echoIds = new Set(["dream_004", "dream_006", "person_friend", "place_sea_school"]);
-
+const edgeTypes = { floating: FloatingEdge };
 type FlowNode = DreamFlowNode | EntityFlowNode;
 
 type PhysicsNode = SimulationNodeDatum & {
@@ -81,6 +77,8 @@ type Props = {
   selectedEntityId: string | null;
   focusedDreamId: string | null;
   focusRequestId: number;
+  integratedEntities: Entity[];
+  integrationEdges: DreamEdge[];
   onEntitySelect: (id: string | null) => void;
   onDreamSelect: (dream: Dream) => void;
 };
@@ -99,6 +97,8 @@ export function DreamMap({
   selectedEntityId,
   focusedDreamId,
   focusRequestId,
+  integratedEntities,
+  integrationEdges,
   onEntitySelect,
   onDreamSelect,
 }: Props) {
@@ -113,15 +113,26 @@ export function DreamMap({
   const hasNewDream = integrationStep >= 1 || stage === "echo" || stage === "complete";
   const hasNewEntity = integrationStep >= 3 || stage === "echo" || stage === "complete";
   const visibleNewEdgeCount = stage === "echo" || stage === "complete"
-    ? 3
+    ? integrationEdges.length
     : Math.max(0, integrationStep - 3);
 
   const graphEdges = useMemo<DreamEdge[]>(() => [
     ...edges,
     ...dreamerEdges,
-    ...newEdges.slice(0, visibleNewEdgeCount),
+    ...integrationEdges.slice(0, visibleNewEdgeCount),
     ...(hasNewDream ? [newDreamerEdge] : []),
-  ], [hasNewDream, visibleNewEdgeCount]);
+  ], [hasNewDream, integrationEdges, visibleNewEdgeCount]);
+
+  const echoEntityIds = useMemo(() => {
+    const newEntityIds = new Set(integratedEntities.map((entity) => entity.id));
+    return integrationEdges
+      .map((edge) => edge.target)
+      .filter((id) => !newEntityIds.has(id));
+  }, [integratedEntities, integrationEdges]);
+  const echoIds = useMemo(
+    () => new Set(["dream_004", "dream_006", ...echoEntityIds]),
+    [echoEntityIds],
+  );
 
   const dragConnectedIds = useMemo(() => {
     if (!draggingId) return new Set<string>();
@@ -138,7 +149,7 @@ export function DreamMap({
     const allEntities = [
       ...entities,
       dreamerEntity,
-      ...(hasNewEntity ? [newEntity] : []),
+      ...(hasNewEntity ? integratedEntities : []),
     ];
     const connectedDreams = selectedEntityId
       ? new Set(
@@ -181,15 +192,19 @@ export function DreamMap({
       };
     });
 
-    const entityNodes: EntityFlowNode[] = allEntities.map((entity) => {
+    const integratedTargetIds = new Set(integrationEdges.map((edge) => edge.target));
+    const entityNodes: EntityFlowNode[] = allEntities.map((entity, index) => {
       const integrationActive =
-        integrationStep >= 2 && ["person_friend", "place_sea_school"].includes(entity.id);
+        integrationStep >= 2 && integratedTargetIds.has(entity.id);
       const isDragging = draggingId === entity.id;
       const isDragConnected = !!draggingId && dragConnectedIds.has(entity.id) && !isDragging;
       return {
         id: entity.id,
         type: "entity",
-        position: initialPositions[entity.id],
+        position: initialPositions[entity.id] ?? {
+          x: 1440 + (index % 2) * 190,
+          y: 560 + (index % 4) * 150,
+        },
         zIndex: isDragging ? 20 : selectedEntityId === entity.id || isDragConnected || echoIds.has(entity.id) ? 9 : 3,
         data: {
           kind: "entity",
@@ -204,11 +219,11 @@ export function DreamMap({
             selectedEntityId === entity.id ||
             (stage === "echo" && echoIds.has(entity.id)) ||
             integrationActive ||
-            (entity.id === "symbol_red_umbrella" && integrationStep >= 3) ||
+            (integratedEntities.some((item) => item.id === entity.id) && integrationStep >= 3) ||
             isDragging,
           connectedActive: isDragConnected,
           dragging: isDragging,
-          justAdded: entity.id === "symbol_red_umbrella" && integrationStep === 3,
+          justAdded: integratedEntities.some((item) => item.id === entity.id) && integrationStep === 3,
         } satisfies EntityNodeData,
       };
     });
@@ -222,29 +237,29 @@ export function DreamMap({
     graphEdges,
     hasNewDream,
     hasNewEntity,
+    integratedEntities,
+    integrationEdges,
     integrationStep,
+    echoIds,
     selectedEntityId,
     stage,
   ]);
 
   const flowEdges = useMemo(() => {
-    const echoEdgeIds = new Set([
-      "dream_004-place_sea_school",
-      "dream_004-person_friend",
-      "dream_006-place_sea_school",
-      "dream_006-person_friend",
-    ]);
+    const echoEdgeIds = new Set(echoEntityIds.flatMap((id) => [
+      `dream_004-${id}`,
+      `dream_006-${id}`,
+    ]));
 
-    return graphEdges.map((edge, index): Edge => {
+    return graphEdges.map((edge): Edge => {
       const id = `${edge.source}-${edge.target}`;
-      const isNew = index >= edges.length + dreamerEdges.length;
-      const isDreamerEdge = edge.relation === "DREAMED_BY";
+      const isNew = edge.source === "dream_006";
       const isEcho = stage === "echo" && echoEdgeIds.has(id);
       const isSelected = !!selectedEntityId && edge.target === selectedEntityId;
       const isDraggedLink = !!draggingId && (edge.source === draggingId || edge.target === draggingId);
       const isTimelineLink = !!focusedDreamId && edge.source === focusedDreamId;
       const dimmed = stage === "echo"
-        ? !isEcho && !isDreamerEdge
+        ? !isEcho && edge.relation !== "DREAMED_BY"
         : selectedEntityId
           ? !isSelected
           : false;
@@ -254,28 +269,19 @@ export function DreamMap({
         id,
         source: edge.source,
         target: edge.target,
-        animated: energized,
-        markerEnd: isDreamerEdge
-          ? undefined
-          : {
-              type: MarkerType.ArrowClosed,
-              width: 11,
-              height: 11,
-              color: energized ? "#c7e8f8" : "rgba(158, 194, 225, .58)",
-            },
+        type: "floating",
+        animated: false,
+        className: energized ? "memory-edge is-energized" : "memory-edge",
         style: {
-          stroke: isDreamerEdge
-            ? energized ? "rgba(179, 205, 239, .78)" : "rgba(133, 158, 196, .26)"
-            : energized ? "#b7dfff" : "rgba(143, 181, 215, .44)",
-          strokeWidth: energized || isSelected ? 1.75 : isDreamerEdge ? 0.8 : 1,
-          strokeDasharray: isDreamerEdge && !energized ? "3 7" : undefined,
+          stroke: energized ? "#b7dfff" : "rgba(143, 181, 215, .44)",
+          strokeWidth: energized || isSelected ? 1.75 : 1,
           opacity: dimmed ? 0.07 : 1,
           filter: energized ? "drop-shadow(0 0 4px rgba(165, 218, 245, .55))" : undefined,
           transition: "opacity .5s ease, stroke .5s ease, filter .5s ease",
         },
       };
     });
-  }, [draggingId, focusedDreamId, graphEdges, selectedEntityId, stage]);
+  }, [draggingId, echoEntityIds, focusedDreamId, graphEdges, selectedEntityId, stage]);
 
   const structureKey = useMemo(
     () => `${baseNodes.map((node) => node.id).join("|")}::${graphEdges.map((edge) => `${edge.source}-${edge.target}`).join("|")}`,
@@ -411,6 +417,7 @@ export function DreamMap({
         nodes={flowNodes}
         edges={flowEdges}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         onNodesChange={onNodesChange}
         onInit={(flow) => { instance.current = flow; }}
         onNodeDragStart={(_, node) => {

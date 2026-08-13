@@ -2,12 +2,14 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { X, UserRound, MapPin, Sparkles, Waves } from "lucide-react";
-import { edges, entities, formatChineseDate, newEdges, newEntity } from "@/lib/dream-data";
-import type { Dream, EntityType } from "@/types/dream";
+import { edges, entities, formatChineseDate } from "@/lib/dream-data";
+import type { Dream, DreamEdge, Entity, EntityType } from "@/types/dream";
 
 type Props = {
   dream: Dream | null;
   onClose: () => void;
+  availableEntities?: Entity[];
+  availableEdges?: DreamEdge[];
 };
 
 const sectionMeta: Record<EntityType, { label: string; icon: typeof UserRound }> = {
@@ -17,13 +19,11 @@ const sectionMeta: Record<EntityType, { label: string; icon: typeof UserRound }>
   dreamer: { label: "梦者", icon: UserRound },
 };
 
-export function DreamDetailPanel({ dream, onClose }: Props) {
-  const allEntities = [...entities, newEntity];
-  const allEdges = [...edges, ...newEdges];
+export function DreamDetailPanel({ dream, onClose, availableEntities = entities, availableEdges = edges }: Props) {
   const linked = dream
-    ? allEdges
+    ? availableEdges
         .filter((edge) => edge.source === dream.id)
-        .map((edge) => allEntities.find((entity) => entity.id === edge.target))
+        .map((edge) => availableEntities.find((entity) => entity.id === edge.target))
         .filter((entity) => entity !== undefined)
     : [];
 
