@@ -76,6 +76,19 @@ export const entities: Entity[] = [
   { id: "symbol_desk", type: "symbol", name: "教室课桌", description: "反复出现在校园与走廊中的旧课桌。" },
 ];
 
+export const dreamerEntity: Entity = {
+  id: "dreamer_johnson",
+  type: "dreamer",
+  name: "梦者：「Johnson」",
+  description: "所有梦境与记忆实体共同归属的意识中心。",
+};
+
+export const dreamerEdges: DreamEdge[] = dreams.map((dream) => ({
+  source: dream.id,
+  target: dreamerEntity.id,
+  relation: "DREAMED_BY",
+}));
+
 export const edges: DreamEdge[] = [
   { source: "dream_001", target: "person_black", relation: "HAS_PERSON" },
   { source: "dream_001", target: "place_station", relation: "HAS_PLACE" },
@@ -135,6 +148,12 @@ export const newEdges: DreamEdge[] = [
   { source: "dream_006", target: "place_sea_school", relation: "HAS_PLACE" },
   { source: "dream_006", target: "symbol_red_umbrella", relation: "HAS_SYMBOL" },
 ];
+
+export const newDreamerEdge: DreamEdge = {
+  source: demoScenario.dream.id,
+  target: dreamerEntity.id,
+  relation: "DREAMED_BY",
+};
 
 export const formatChineseDate = (date: string, compact = false) => {
   const parsed = new Date(`${date}T00:00:00`);

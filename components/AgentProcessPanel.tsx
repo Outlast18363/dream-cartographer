@@ -70,7 +70,7 @@ export function AgentProcessPanel({ stage }: Props) {
                   key={item}
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.12 }}
+                  transition={{ delay: index * 0.3, duration: 0.48, ease: "easeOut" }}
                 >
                   <Check size={13} /> {item}
                 </motion.p>
@@ -87,14 +87,14 @@ export function AgentProcessPanel({ stage }: Props) {
                     key={item.label}
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.22 }}
+                    transition={{ delay: index * 0.55, duration: 0.52, ease: "easeOut" }}
                   >
                     <span><Icon size={13} /> {item.label}</span>
                     <strong>{item.value}</strong>
                   </motion.div>
                 );
               })}
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.25, duration: 0.52 }}>
                 <span><Sparkles size={13} /> 主题</span>
                 <strong>回归 · 寻找</strong>
               </motion.div>
@@ -108,7 +108,7 @@ export function AgentProcessPanel({ stage }: Props) {
                   key={item.name}
                   initial={{ opacity: 0, x: 12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.38 }}
+                  transition={{ delay: index * 0.95, duration: 0.58, ease: "easeOut" }}
                 >
                   <span className={`resolution-icon ${item.type}`}>
                     {item.type === "place" ? <MapPin size={14} /> : item.type === "person" ? <UserRound size={14} /> : <Sparkles size={14} />}

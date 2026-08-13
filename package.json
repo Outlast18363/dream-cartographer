@@ -14,7 +14,9 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
+    "@types/d3-force": "^3.0.10",
     "@xyflow/react": "^12.11.3",
+    "d3-force": "^3.0.0",
     "drizzle-orm": "0.45.2",
     "framer-motion": "^13.1.0",
     "lucide-react": "^1.31.0",

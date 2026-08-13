@@ -14,6 +14,7 @@ const sectionMeta: Record<EntityType, { label: string; icon: typeof UserRound }>
   person: { label: "人物", icon: UserRound },
   place: { label: "地点", icon: MapPin },
   symbol: { label: "象征", icon: Sparkles },
+  dreamer: { label: "梦者", icon: UserRound },
 };
 
 export function DreamDetailPanel({ dream, onClose }: Props) {

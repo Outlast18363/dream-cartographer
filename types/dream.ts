@@ -1,4 +1,4 @@
-export type EntityType = "person" | "place" | "symbol";
+export type EntityType = "person" | "place" | "symbol" | "dreamer";
 
 export type DemoStage =
   | "idle"
@@ -32,7 +32,7 @@ export interface Entity {
 export interface DreamEdge {
   source: string;
   target: string;
-  relation: "HAS_PERSON" | "HAS_PLACE" | "HAS_SYMBOL";
+  relation: "HAS_PERSON" | "HAS_PLACE" | "HAS_SYMBOL" | "DREAMED_BY";
 }
 
 export interface DemoScenario {

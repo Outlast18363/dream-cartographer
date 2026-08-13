@@ -29,6 +29,8 @@ export default function Home() {
   const [integrationStep, setIntegrationStep] = useState(0);
   const [selectedDream, setSelectedDream] = useState<Dream | null>(null);
   const [selectedEntityId, setSelectedEntityId] = useState<string | null>(null);
+  const [focusedDreamId, setFocusedDreamId] = useState<string | null>(null);
+  const [focusRequestId, setFocusRequestId] = useState(0);
   const timers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
 
   const isRunning = ["understanding", "extracting", "searching", "integrating"].includes(stage);
@@ -47,19 +49,20 @@ export default function Home() {
     setIsAddOpen(false);
     setSelectedDream(null);
     setSelectedEntityId(null);
+    setFocusedDreamId(null);
     setIntegrationStep(0);
     setStage("understanding");
 
-    schedule(() => setStage("extracting"), 1_050);
-    schedule(() => setStage("searching"), 2_750);
-    schedule(() => setStage("integrating"), 4_500);
-    schedule(() => setIntegrationStep(1), 4_700);
-    schedule(() => setIntegrationStep(2), 5_150);
-    schedule(() => setIntegrationStep(3), 5_550);
-    schedule(() => setIntegrationStep(4), 5_950);
-    schedule(() => setIntegrationStep(5), 6_280);
-    schedule(() => setIntegrationStep(6), 6_600);
-    schedule(() => setStage("echo"), 7_100);
+    schedule(() => setStage("extracting"), 2_650);
+    schedule(() => setStage("searching"), 6_900);
+    schedule(() => setStage("integrating"), 11_300);
+    schedule(() => setIntegrationStep(1), 11_500);
+    schedule(() => setIntegrationStep(2), 11_950);
+    schedule(() => setIntegrationStep(3), 12_350);
+    schedule(() => setIntegrationStep(4), 12_750);
+    schedule(() => setIntegrationStep(5), 13_080);
+    schedule(() => setIntegrationStep(6), 13_400);
+    schedule(() => setStage("echo"), 13_900);
   };
 
   const openAddDream = () => {
@@ -108,6 +111,8 @@ export default function Home() {
           onSelect={(dream) => {
             setSelectedDream(dream);
             setSelectedEntityId(null);
+            setFocusedDreamId(dream.id);
+            setFocusRequestId((current) => current + 1);
             if (stage === "echo") setStage("complete");
           }}
         />
@@ -117,12 +122,16 @@ export default function Home() {
             stage={stage}
             integrationStep={integrationStep}
             selectedEntityId={selectedEntityId}
+            focusedDreamId={focusedDreamId}
+            focusRequestId={focusRequestId}
             onEntitySelect={(id) => {
               setSelectedEntityId(id);
               if (id) setSelectedDream(null);
+              if (id) setFocusedDreamId(null);
             }}
             onDreamSelect={(dream) => {
               setSelectedDream(dream);
+              setFocusedDreamId(dream.id);
               if (stage === "echo") setStage("complete");
             }}
           />
@@ -146,6 +155,8 @@ export default function Home() {
 
       <footer className="statusbar">
         <p>
+          <strong>1</strong> 位梦者
+          <span />
           <strong>{showNewDream ? 6 : 5}</strong> 个梦境
           <span />
           <strong>3</strong> 个地点
@@ -155,7 +166,7 @@ export default function Home() {
           <strong>{showNewDream ? 5 : 4}</strong> 个象征
         </p>
         <p className="status-hint">
-          <i /> 点击梦境查看详情 · 点击实体追踪重复记忆
+          <i /> 拖动节点感受记忆牵引 · 点击实体追踪重复记忆
         </p>
       </footer>
 

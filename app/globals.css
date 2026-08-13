@@ -282,6 +282,10 @@ textarea:focus-visible {
   background: rgba(126, 164, 191, 0.08);
 }
 
+.timeline-item.active {
+  box-shadow: inset 2px 0 rgba(159, 205, 232, 0.42), 0 0 22px rgba(91, 145, 178, 0.08);
+}
+
 .timeline-thumb,
 .echo-thumb {
   position: relative;
@@ -373,6 +377,8 @@ textarea:focus-visible {
 .dream-map { position: absolute; inset: 0; }
 .react-flow__pane { cursor: grab; }
 .react-flow__pane:active { cursor: grabbing; }
+.react-flow__node { cursor: grab; }
+.react-flow__node.dragging { cursor: grabbing; }
 .react-flow__controls {
   overflow: hidden;
   border: 1px solid rgba(184, 213, 234, 0.12);
@@ -396,6 +402,32 @@ textarea:focus-visible {
 
 .map-title h2 { margin-top: 3px; font-size: 23px; }
 
+.physics-hint {
+  position: absolute;
+  left: 29px;
+  top: 88px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid rgba(181, 214, 235, 0.08);
+  border-radius: 999px;
+  background: rgba(8, 27, 43, 0.34);
+  color: #587489;
+  font-size: 7px;
+  letter-spacing: 0.07em;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+}
+
+.physics-hint i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #80afc5;
+  box-shadow: 0 0 8px rgba(128, 175, 197, 0.75);
+}
+
 .map-legend {
   position: absolute;
   right: 26px;
@@ -416,8 +448,10 @@ textarea:focus-visible {
 .legend-dot.person { background: #a9b3d5; }
 .legend-dot.place { background: #7ab9c8; }
 .legend-dot.symbol { background: #d5c4a6; }
+.legend-dot.dreamer { background: #c4d6f2; box-shadow: 0 0 7px rgba(177, 208, 239, 0.55); }
 
 .dream-node {
+  position: relative;
   width: 168px;
   overflow: hidden;
   border: 1px solid rgba(182, 211, 232, 0.2);
@@ -441,6 +475,12 @@ textarea:focus-visible {
 
 .dream-node:hover::after,
 .dream-node.is-active::after { opacity: 1; }
+
+.dream-node.is-connected::after,
+.dream-node.is-dragging::after {
+  opacity: 1;
+  animation: node-breathe 1.65s ease-in-out infinite;
+}
 .emotion-怀念 { border-color: rgba(152, 162, 224, 0.36); }
 .emotion-焦虑 { border-color: rgba(93, 125, 190, 0.35); }
 .emotion-平静 { border-color: rgba(99, 190, 202, 0.34); }
@@ -504,6 +544,7 @@ textarea:focus-visible {
 .dream-node-copy p { display: flex; align-items: center; gap: 5px; margin: 0; color: #6f889c; font-family: Georgia, var(--serif); font-size: 8px; }
 
 .entity-node {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -533,6 +574,55 @@ textarea:focus-visible {
 .entity-node:hover::after,
 .entity-node.is-active::after { border-color: rgba(177, 219, 243, 0.34); box-shadow: 0 0 24px rgba(123, 179, 211, .26); }
 
+.entity-node.is-connected::after,
+.entity-node.is-dragging::after {
+  border-color: rgba(187, 224, 244, 0.48);
+  animation: node-breathe 1.65s ease-in-out infinite;
+}
+
+.node-energy-ring {
+  position: absolute;
+  z-index: -1;
+  inset: -7px;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.is-connected > .node-energy-ring,
+.is-dragging > .node-energy-ring {
+  border-color: rgba(163, 210, 236, 0.2);
+  animation: energy-ring 1.65s ease-out infinite;
+}
+
+.is-dragging > .node-energy-ring {
+  border-color: rgba(190, 226, 247, 0.38);
+  animation-duration: 1.25s;
+}
+
+.timeline-focus-ripple {
+  position: absolute;
+  z-index: 6;
+  inset: -9px;
+  border: 1px solid rgba(189, 224, 246, 0.82);
+  border-radius: 23px;
+  box-shadow:
+    0 0 0 1px rgba(151, 200, 229, 0.16),
+    0 0 34px rgba(133, 190, 221, 0.52),
+    inset 0 0 24px rgba(154, 203, 230, 0.13);
+  pointer-events: none;
+}
+
+@keyframes node-breathe {
+  0%, 100% { box-shadow: 0 0 14px rgba(117, 174, 207, 0.15); filter: brightness(1); }
+  50% { box-shadow: 0 0 34px rgba(150, 208, 238, 0.44); filter: brightness(1.15); }
+}
+
+@keyframes energy-ring {
+  0% { opacity: 0.7; transform: scale(0.98); }
+  70%, 100% { opacity: 0; transform: scale(1.12); }
+}
+
 .entity-icon {
   display: grid;
   flex: 0 0 auto;
@@ -546,6 +636,29 @@ textarea:focus-visible {
 .entity-person .entity-icon { color: #afb9db; }
 .entity-place .entity-icon { color: #83c3cf; }
 .entity-symbol .entity-icon { color: #d7c4a5; }
+
+.entity-dreamer {
+  min-width: 164px;
+  justify-content: center;
+  padding: 11px 16px 11px 11px;
+  border-color: rgba(188, 214, 244, 0.34);
+  background:
+    radial-gradient(circle at 22% 35%, rgba(184, 215, 240, 0.12), transparent 35%),
+    linear-gradient(135deg, rgba(33, 57, 88, 0.92), rgba(25, 38, 69, 0.9));
+  color: #d4e1ed;
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 13px 38px rgba(0, 8, 20, 0.35), 0 0 28px rgba(119, 158, 202, 0.12);
+}
+
+.entity-dreamer .entity-icon {
+  width: 31px;
+  height: 31px;
+  color: #c5d7ed;
+  border-color: rgba(202, 224, 244, 0.22);
+  background: rgba(183, 211, 237, 0.09);
+}
 
 .glass-panel {
   border: 1px solid rgba(193, 221, 240, 0.16);
@@ -749,6 +862,7 @@ textarea:focus-visible {
   .status-hint { display: none !important; }
   .echo-layer { inset: 68px 0 40px; padding-bottom: 140px; }
   .map-legend { display: none; }
+  .physics-hint { top: 78px; left: 18px; }
   .detail-panel { bottom: 140px; }
 }
 

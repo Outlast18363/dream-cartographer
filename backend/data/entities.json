@@ -8,5 +8,6 @@
   {"id":"symbol_clock","type":"symbol","name":"停止的钟","description":"停留在同一刻的钟，像一段未完成的等待。"},
   {"id":"symbol_key","type":"symbol","name":"旧钥匙","description":"一把磨损的钥匙，可能打开被遗忘的房间。"},
   {"id":"symbol_train","type":"symbol","name":"无窗列车","description":"没有出口也看不见终点的列车。"},
-  {"id":"symbol_desk","type":"symbol","name":"教室课桌","description":"反复出现在校园与走廊中的旧课桌。"}
+  {"id":"symbol_desk","type":"symbol","name":"教室课桌","description":"反复出现在校园与走廊中的旧课桌。"},
+  {"id":"dreamer_johnson","type":"dreamer","name":"梦者：「Johnson」","description":"所有梦境与记忆实体共同归属的意识中心。"}
 ]

@@ -11,6 +11,7 @@
   "new_edges":[
     {"source":"dream_006","target":"person_friend","relation":"HAS_PERSON"},
     {"source":"dream_006","target":"place_sea_school","relation":"HAS_PLACE"},
-    {"source":"dream_006","target":"symbol_red_umbrella","relation":"HAS_SYMBOL"}
+    {"source":"dream_006","target":"symbol_red_umbrella","relation":"HAS_SYMBOL"},
+    {"source":"dream_006","target":"dreamer_johnson","relation":"DREAMED_BY"}
   ]
 }

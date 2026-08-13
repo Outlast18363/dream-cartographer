@@ -12,5 +12,10 @@
   {"source":"dream_004","target":"place_sea_school","relation":"HAS_PLACE"},
   {"source":"dream_004","target":"symbol_desk","relation":"HAS_SYMBOL"},
   {"source":"dream_005","target":"place_sea_school","relation":"HAS_PLACE"},
-  {"source":"dream_005","target":"symbol_desk","relation":"HAS_SYMBOL"}
+  {"source":"dream_005","target":"symbol_desk","relation":"HAS_SYMBOL"},
+  {"source":"dream_001","target":"dreamer_johnson","relation":"DREAMED_BY"},
+  {"source":"dream_002","target":"dreamer_johnson","relation":"DREAMED_BY"},
+  {"source":"dream_003","target":"dreamer_johnson","relation":"DREAMED_BY"},
+  {"source":"dream_004","target":"dreamer_johnson","relation":"DREAMED_BY"},
+  {"source":"dream_005","target":"dreamer_johnson","relation":"DREAMED_BY"}
 ]
