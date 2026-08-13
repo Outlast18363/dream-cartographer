@@ -3,8 +3,7 @@
 import { type CSSProperties } from "react";
 import {
   BaseEdge,
-  getBezierPath,
-  Position,
+  getStraightPath,
   useInternalNode,
   type EdgeProps,
   type InternalNode,
@@ -36,17 +35,6 @@ function getNodeIntersection(node: InternalNode, other: InternalNode): XYPositio
   return { x: current.x + dx * scale, y: current.y + dy * scale };
 }
 
-function getEdgePosition(node: InternalNode, point: XYPosition) {
-  const { x, y, width, height } = centerOf(node);
-  const normalizedX = (point.x - x) / Math.max(width / 2, 1);
-  const normalizedY = (point.y - y) / Math.max(height / 2, 1);
-
-  if (Math.abs(normalizedX) > Math.abs(normalizedY)) {
-    return normalizedX > 0 ? Position.Right : Position.Left;
-  }
-  return normalizedY > 0 ? Position.Bottom : Position.Top;
-}
-
 export function FloatingEdge({ id, source, target, style, className }: EdgeProps) {
   const sourceNode = useInternalNode(source);
   const targetNode = useInternalNode(target);
@@ -55,14 +43,11 @@ export function FloatingEdge({ id, source, target, style, className }: EdgeProps
 
   const sourcePoint = getNodeIntersection(sourceNode, targetNode);
   const targetPoint = getNodeIntersection(targetNode, sourceNode);
-  const [path] = getBezierPath({
+  const [path] = getStraightPath({
     sourceX: sourcePoint.x,
     sourceY: sourcePoint.y,
-    sourcePosition: getEdgePosition(sourceNode, sourcePoint),
     targetX: targetPoint.x,
     targetY: targetPoint.y,
-    targetPosition: getEdgePosition(targetNode, targetPoint),
-    curvature: 0.18,
   });
 
   return (

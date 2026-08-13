@@ -258,6 +258,7 @@ export function DreamMap({
       const isSelected = !!selectedEntityId && edge.target === selectedEntityId;
       const isDraggedLink = !!draggingId && (edge.source === draggingId || edge.target === draggingId);
       const isTimelineLink = !!focusedDreamId && edge.source === focusedDreamId;
+      const isDreamerLink = edge.relation === "DREAMED_BY";
       const dimmed = stage === "echo"
         ? !isEcho && edge.relation !== "DREAMED_BY"
         : selectedEntityId
@@ -271,7 +272,11 @@ export function DreamMap({
         target: edge.target,
         type: "floating",
         animated: false,
-        className: energized ? "memory-edge is-energized" : "memory-edge",
+        className: [
+          "memory-edge",
+          isDreamerLink ? "is-dreamer-link" : "is-entity-link",
+          energized ? "is-energized" : "",
+        ].filter(Boolean).join(" "),
         style: {
           stroke: energized ? "#b7dfff" : "rgba(143, 181, 215, .44)",
           strokeWidth: energized || isSelected ? 1.75 : 1,

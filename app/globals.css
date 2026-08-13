@@ -399,9 +399,23 @@ select:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.react-flow__edge-path.memory-edge.is-entity-link,
+.memory-edge.is-entity-link.react-flow__edge-path {
+  stroke-dasharray: 7 8;
+  animation: memory-dash-flow 1.8s linear infinite;
+}
 .react-flow__edge-path.memory-edge.is-energized,
 .memory-edge.is-energized.react-flow__edge-path {
   animation: memory-line-breathe 1.8s ease-in-out infinite;
+}
+.react-flow__edge-path.memory-edge.is-entity-link.is-energized,
+.memory-edge.is-entity-link.is-energized.react-flow__edge-path {
+  animation:
+    memory-dash-flow 1.8s linear infinite,
+    memory-line-breathe 1.8s ease-in-out infinite;
+}
+@keyframes memory-dash-flow {
+  to { stroke-dashoffset: -30; }
 }
 @keyframes memory-line-breathe {
   0%, 100% { stroke-opacity: .72; filter: drop-shadow(0 0 2px rgba(165,218,245,.3)); }
