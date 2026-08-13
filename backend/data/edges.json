@@ -1,0 +1,16 @@
+[
+  {"source":"dream_001","target":"person_black","relation":"HAS_PERSON"},
+  {"source":"dream_001","target":"place_station","relation":"HAS_PLACE"},
+  {"source":"dream_001","target":"symbol_clock","relation":"HAS_SYMBOL"},
+  {"source":"dream_002","target":"person_mother","relation":"HAS_PERSON"},
+  {"source":"dream_002","target":"place_underwater_home","relation":"HAS_PLACE"},
+  {"source":"dream_002","target":"symbol_key","relation":"HAS_SYMBOL"},
+  {"source":"dream_003","target":"person_black","relation":"HAS_PERSON"},
+  {"source":"dream_003","target":"place_station","relation":"HAS_PLACE"},
+  {"source":"dream_003","target":"symbol_train","relation":"HAS_SYMBOL"},
+  {"source":"dream_004","target":"person_friend","relation":"HAS_PERSON"},
+  {"source":"dream_004","target":"place_sea_school","relation":"HAS_PLACE"},
+  {"source":"dream_004","target":"symbol_desk","relation":"HAS_SYMBOL"},
+  {"source":"dream_005","target":"place_sea_school","relation":"HAS_PLACE"},
+  {"source":"dream_005","target":"symbol_desk","relation":"HAS_SYMBOL"}
+]

@@ -1,0 +1,16 @@
+{
+  "dream":{"id":"dream_006","title":"再次回到海上的学校","date":"2026-08-13","raw_text":"昨晚我又回到了那所海上的学校。","summary":"你重新回到海上的学校，并在蓝色走廊尽头再次看到童年朋友。","themes":["回归","寻找"],"emotions":["怀念","焦虑"],"dominant_emotion":"怀念","scenes":["重返海上的学校","走进蓝色建筑","看见童年朋友","握着红色雨伞"],"image":"return"},
+  "extracted":{"people":["童年朋友"],"places":["海上的学校"],"symbols":["红色雨伞"],"emotions":["怀念","焦虑"],"themes":["回归","寻找"]},
+  "resolution":[
+    {"name":"海上的学校","type":"place","status":"existing","note":"上次出现：6 月 21 日"},
+    {"name":"童年朋友","type":"person","status":"existing","note":"曾出现在 1 个梦境中"},
+    {"name":"红色雨伞","type":"symbol","status":"new","note":"创建新的象征节点"}
+  ],
+  "echo":{"echo_detected":true,"related_dream":"dream_004","similarity":0.92,"shared_entities":["童年朋友","海上的学校"]},
+  "new_entity":{"id":"symbol_red_umbrella","type":"symbol","name":"红色雨伞","description":"第一次出现的鲜明象征，像一小片被带入海蓝梦境的暖色。"},
+  "new_edges":[
+    {"source":"dream_006","target":"person_friend","relation":"HAS_PERSON"},
+    {"source":"dream_006","target":"place_sea_school","relation":"HAS_PLACE"},
+    {"source":"dream_006","target":"symbol_red_umbrella","relation":"HAS_SYMBOL"}
+  ]
+}

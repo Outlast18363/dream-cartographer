@@ -1,0 +1,12 @@
+[
+  {"id":"person_black","type":"person","name":"黑衣人","description":"总在遥远或封闭的旅途中沉默出现的人。"},
+  {"id":"person_mother","type":"person","name":"母亲","description":"与童年旧家相连的温和身影。"},
+  {"id":"person_friend","type":"person","name":"童年朋友","description":"来自校园记忆、总在走廊尽头出现的旧友。"},
+  {"id":"place_station","type":"place","name":"紫色车站","description":"天空永远是紫色、时间似乎已经停摆的巨大车站。"},
+  {"id":"place_underwater_home","type":"place","name":"水下旧家","description":"沉在清澈海水中，却依然保留童年布局的房子。"},
+  {"id":"place_sea_school","type":"place","name":"海上的学校","description":"被海水包围、具有熟悉校园结构的漂浮学校。"},
+  {"id":"symbol_clock","type":"symbol","name":"停止的钟","description":"停留在同一刻的钟，像一段未完成的等待。"},
+  {"id":"symbol_key","type":"symbol","name":"旧钥匙","description":"一把磨损的钥匙，可能打开被遗忘的房间。"},
+  {"id":"symbol_train","type":"symbol","name":"无窗列车","description":"没有出口也看不见终点的列车。"},
+  {"id":"symbol_desk","type":"symbol","name":"教室课桌","description":"反复出现在校园与走廊中的旧课桌。"}
+]
