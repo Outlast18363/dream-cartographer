@@ -271,7 +271,7 @@ export function DreamMap({
         source: edge.source,
         target: edge.target,
         type: "floating",
-        animated: false,
+        animated: !isDreamerLink,
         className: [
           "memory-edge",
           isDreamerLink ? "is-dreamer-link" : "is-entity-link",
