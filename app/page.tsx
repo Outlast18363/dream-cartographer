@@ -27,6 +27,7 @@ const stageLabels: Record<DemoStage, string> = {
   understanding: "正在理解梦境",
   extracting: "正在提取记忆",
   searching: "正在搜索梦境地图",
+  visualizing: "正在生成梦境影像",
   integrating: "正在重建记忆星图",
   echo: "检测到 Dream Echo",
   complete: "新梦境已收录",
@@ -83,7 +84,7 @@ export default function Home() {
   const [inspectedProcessEntity, setInspectedProcessEntity] = useState<Entity | null>(null);
   const timers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
 
-  const isRunning = ["understanding", "extracting", "searching", "integrating"].includes(stage);
+  const isRunning = ["understanding", "extracting", "searching", "visualizing", "integrating"].includes(stage);
   const showNewDream = integrationStep >= 1 || stage === "echo" || stage === "complete";
   const approvedEntities = extractedEntities.filter((item) => approvedEntityIds.includes(item.id));
   const integratedEntities: Entity[] = approvedEntities
@@ -149,6 +150,12 @@ export default function Home() {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     setInspectedProcessEntity(null);
+    setStage("visualizing");
+  };
+
+  const confirmVisualization = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
     setStage("integrating");
     schedule(() => setIntegrationStep(1), 220);
     schedule(() => setIntegrationStep(2), 820);
@@ -296,9 +303,10 @@ export default function Home() {
             onClose={() => setIsAddOpen(false)}
           />
         )}
-        {["understanding", "extracting", "searching"].includes(stage) && (
+        {["understanding", "extracting", "searching", "visualizing"].includes(stage) && (
           <AgentProcessPanel
             stage={stage}
+            dream={demoScenario.dream}
             extractedEntities={extractedEntities}
             approvedEntityIds={approvedEntityIds}
             searchProgress={searchProgress}
@@ -309,6 +317,7 @@ export default function Home() {
             onInspectEntity={inspectExtractedEntity}
             onConfirmExtraction={confirmExtraction}
             onConfirmSearch={confirmSearch}
+            onConfirmVisualization={confirmVisualization}
           />
         )}
         {stage === "searching" && inspectedProcessEntity && (

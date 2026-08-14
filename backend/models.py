@@ -13,6 +13,7 @@ class Dream:
     dominant_emotion: str
     scenes: list[str]
     image: str
+    image_path: str | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)

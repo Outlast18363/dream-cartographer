@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, MoonStar, X } from "lucide-react";
+import { RealtimeDreamRecorder } from "./RealtimeDreamRecorder";
 
 type Props = {
   value: string;
@@ -13,6 +14,7 @@ type Props = {
 
 export function AddDreamModal({ value, onChange, onSubmit, onClose }: Props) {
   const textarea = useRef<HTMLTextAreaElement>(null);
+  const [voiceActive, setVoiceActive] = useState(false);
 
   useEffect(() => {
     textarea.current?.focus();
@@ -52,14 +54,22 @@ export function AddDreamModal({ value, onChange, onSubmit, onClose }: Props) {
             ref={textarea}
             value={value}
             onChange={(event) => onChange(event.target.value)}
+            readOnly={voiceActive}
             rows={6}
             aria-label="描述你的梦境"
+            aria-describedby="voice-recorder-status"
             placeholder="写下人物、地点，或任何还留在你脑海里的画面……"
           />
           <span>{value.length} 字</span>
         </div>
 
-        <button className="primary-button submit-dream" onClick={onSubmit} disabled={!value.trim()}>
+        <RealtimeDreamRecorder
+          value={value}
+          onChange={onChange}
+          onActiveChange={setVoiceActive}
+        />
+
+        <button className="primary-button submit-dream" onClick={onSubmit} disabled={!value.trim() || voiceActive}>
           <span>记录这个梦</span>
           <ArrowUpRight size={17} />
         </button>

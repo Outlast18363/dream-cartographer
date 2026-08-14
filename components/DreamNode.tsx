@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CornerDownLeft } from "lucide-react";
 import type { Dream } from "@/types/dream";
 import { formatChineseDate } from "@/lib/dream-data";
+import { DreamArtworkImage } from "./DreamArtworkImage";
 
 export type DreamNodeData = {
   kind: "dream";
@@ -50,7 +51,8 @@ export function DreamNode({ data }: NodeProps<DreamFlowNode>) {
       <Handle type="source" position={Position.Bottom} className="map-handle" />
       <Handle type="source" position={Position.Left} className="map-handle" />
 
-      <div className={`dream-art art-${data.dream.image}`}>
+      <div className={`dream-art art-${data.dream.image} ${data.dream.imagePath ? "has-image" : ""}`}>
+        <DreamArtworkImage dream={data.dream} />
         <span className="dream-art-orb" />
         <span className="dream-art-line line-one" />
         <span className="dream-art-line line-two" />

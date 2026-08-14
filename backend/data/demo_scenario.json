@@ -1,5 +1,5 @@
 {
-  "dream":{"id":"dream_006","title":"再次回到海上的学校","date":"2026-08-13","raw_text":"昨晚我又回到了那所海上的学校。","summary":"你重新回到海上的学校，并在蓝色走廊尽头再次看到童年朋友。","themes":["回归","寻找"],"emotions":["怀念","焦虑"],"dominant_emotion":"怀念","scenes":["重返海上的学校","走进蓝色建筑","看见童年朋友","握着红色雨伞"],"image":"return"},
+  "dream":{"id":"dream_006","title":"再次回到海上的学校","date":"2026-08-13","raw_text":"昨晚我又回到了那所海上的学校。","summary":"你重新回到海上的学校，并在蓝色走廊尽头再次看到童年朋友。","themes":["回归","寻找"],"emotions":["怀念","焦虑"],"dominant_emotion":"怀念","scenes":["重返海上的学校","走进蓝色建筑","看见童年朋友","握着红色雨伞"],"image":"return","image_path":"/dreams/dream_006.png"},
   "extracted":{"people":["童年朋友"],"places":["海上的学校"],"symbols":["红色雨伞"],"emotions":["怀念","焦虑"],"themes":["回归","寻找"]},
   "resolution":[
     {"name":"海上的学校","type":"place","status":"existing","note":"上次出现：6 月 21 日"},

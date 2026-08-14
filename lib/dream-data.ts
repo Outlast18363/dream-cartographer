@@ -12,6 +12,7 @@ export const dreams: Dream[] = [
     dominant_emotion: "孤独",
     scenes: ["紫色天空下的站台", "所有钟停止走动", "黑衣人站在远处"],
     image: "station",
+    imagePath: "/dreams/dream_001.png",
   },
   {
     id: "dream_002",
@@ -24,6 +25,7 @@ export const dreams: Dream[] = [
     dominant_emotion: "平静",
     scenes: ["潜入清澈海水", "推开旧家的门", "在房间中寻找记忆"],
     image: "underwater",
+    imagePath: "/dreams/dream_002.png",
   },
   {
     id: "dream_003",
@@ -36,6 +38,7 @@ export const dreams: Dream[] = [
     dominant_emotion: "焦虑",
     scenes: ["登上无窗列车", "与黑衣人对坐", "驶向未知方向"],
     image: "train",
+    imagePath: "/dreams/dream_003.png",
   },
   {
     id: "dream_004",
@@ -48,6 +51,7 @@ export const dreams: Dream[] = [
     dominant_emotion: "怀念",
     scenes: ["走在学校走廊里", "透过窗户看到无边的海", "寻找过去的教室"],
     image: "school",
+    imagePath: "/dreams/dream_004.png",
   },
   {
     id: "dream_005",
@@ -60,6 +64,7 @@ export const dreams: Dream[] = [
     dominant_emotion: "怀念",
     scenes: ["走进蓝色走廊", "经过成排课桌", "听见窗外海浪"],
     image: "corridor",
+    imagePath: "/dreams/dream_005.png",
   },
 ];
 
@@ -119,6 +124,7 @@ export const demoScenario: DemoScenario = {
     dominant_emotion: "怀念",
     scenes: ["重返海上的学校", "走进蓝色建筑", "看见童年朋友", "握着红色雨伞"],
     image: "return",
+    imagePath: "/dreams/dream_006.png",
   },
   people: ["童年朋友"],
   places: ["海上的学校"],

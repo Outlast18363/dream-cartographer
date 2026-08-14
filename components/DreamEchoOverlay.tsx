@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Link2, MapPin, Sparkles, UserRound, X } from "lucide-react";
 import { dreams, demoScenario, formatChineseDate } from "@/lib/dream-data";
 import type { Entity } from "@/types/dream";
+import { DreamArtworkImage } from "./DreamArtworkImage";
 
 type Props = {
   onOpenRelated: () => void;
@@ -38,7 +39,10 @@ export function DreamEchoOverlay({ onOpenRelated, onClose, sharedEntities }: Pro
         <p className="echo-intro">新的梦与一段旧记忆正在彼此回应。</p>
 
         <button className="echo-memory" onClick={onOpenRelated}>
-          <span className={`echo-thumb art-${related.image}`}><i /></span>
+          <span className={`echo-thumb art-${related.image} ${related.imagePath ? "has-image" : ""}`}>
+            <DreamArtworkImage dream={related} />
+            <i />
+          </span>
           <span>
             <small>相似梦境 · {formatChineseDate(related.date, true)}</small>
             <strong>{related.title}</strong>

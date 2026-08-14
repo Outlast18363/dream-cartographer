@@ -16,6 +16,7 @@ import {
   formatChineseDate,
 } from "@/lib/dream-data";
 import type { Dream, DreamEdge, Entity } from "@/types/dream";
+import { DreamArtworkImage } from "./DreamArtworkImage";
 
 type Props = {
   entity: Entity | null;
@@ -90,7 +91,10 @@ export function EntityDetailPanel({
             </div>
             {relatedDreams.length ? relatedDreams.map((dream) => (
               <article key={dream.id} className={previewDreamId === dream.id ? "is-preview" : ""}>
-                <span className={`entity-dream-thumb art-${dream.image}`}><i /></span>
+                <span className={`entity-dream-thumb art-${dream.image} ${dream.imagePath ? "has-image" : ""}`}>
+                  <DreamArtworkImage dream={dream} />
+                  <i />
+                </span>
                 <span>
                   <strong>{dream.title}</strong>
                   <small>{formatChineseDate(dream.date, true)} · {dream.summary}</small>

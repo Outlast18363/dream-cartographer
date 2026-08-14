@@ -5,6 +5,7 @@ export type DemoStage =
   | "understanding"
   | "extracting"
   | "searching"
+  | "visualizing"
   | "integrating"
   | "echo"
   | "complete";
@@ -20,6 +21,7 @@ export interface Dream {
   dominant_emotion: string;
   scenes: string[];
   image: string;
+  imagePath?: string;
 }
 
 export interface Entity {

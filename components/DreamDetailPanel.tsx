@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, UserRound, MapPin, Sparkles, Waves } from "lucide-react";
 import { edges, entities, formatChineseDate } from "@/lib/dream-data";
 import type { Dream, DreamEdge, Entity, EntityType } from "@/types/dream";
+import { DreamArtworkImage } from "./DreamArtworkImage";
 
 type Props = {
   dream: Dream | null;
@@ -46,7 +47,8 @@ export function DreamDetailPanel({ dream, onClose, availableEntities = entities,
           <h2>{dream.title}</h2>
           <time>{formatChineseDate(dream.date)}</time>
 
-          <div className={`detail-art art-${dream.image}`}>
+          <div className={`detail-art art-${dream.image} ${dream.imagePath ? "has-image" : ""}`}>
+            <DreamArtworkImage dream={dream} alt={`${dream.title}梦境画面`} />
             <span className="dream-art-orb" />
             <span className="detail-art-horizon" />
             <small>{dream.id.replace("dream_", "ARCHIVE · ")}</small>

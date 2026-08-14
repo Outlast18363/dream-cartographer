@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BrainCircuit,
@@ -9,6 +9,7 @@ import {
   CirclePlus,
   Database,
   GitBranch,
+  ImageIcon,
   MapPin,
   MoonStar,
   Search,
@@ -18,10 +19,12 @@ import {
   X,
 } from "lucide-react";
 import { dreams } from "@/lib/dream-data";
-import type { DemoStage, ExtractedEntity, EntityType } from "@/types/dream";
+import type { DemoStage, Dream, ExtractedEntity, EntityType } from "@/types/dream";
+import { DreamArtworkImage } from "./DreamArtworkImage";
 
 type Props = {
   stage: DemoStage;
+  dream: Dream;
   extractedEntities: ExtractedEntity[];
   approvedEntityIds: string[];
   searchProgress: number;
@@ -30,6 +33,7 @@ type Props = {
   onInspectEntity: (entity: ExtractedEntity) => void;
   onConfirmExtraction: () => void;
   onConfirmSearch: () => void;
+  onConfirmVisualization: () => void;
 };
 
 const understandingSteps = ["识别梦境场景", "提取人物", "提取地点", "寻找特殊元素", "分析情绪与主题"];
@@ -49,9 +53,11 @@ const typeMeta: Record<Exclude<EntityType, "dreamer">, { label: string; icon: ty
 };
 
 export const searchTaskCount = searchTasks.length;
+const visualizationDelay = 2_800;
 
 export function AgentProcessPanel({
   stage,
+  dream,
   extractedEntities,
   approvedEntityIds,
   searchProgress,
@@ -60,10 +66,20 @@ export function AgentProcessPanel({
   onInspectEntity,
   onConfirmExtraction,
   onConfirmSearch,
+  onConfirmVisualization,
 }: Props) {
   const [newType, setNewType] = useState<Exclude<EntityType, "dreamer">>("symbol");
   const [newName, setNewName] = useState("");
+  const [visualReady, setVisualReady] = useState(false);
   const resultsReady = searchProgress >= searchTasks.length;
+
+  useEffect(() => {
+    if (stage !== "visualizing") return;
+
+    const reveal = window.setTimeout(() => setVisualReady(true), visualizationDelay);
+
+    return () => window.clearTimeout(reveal);
+  }, [stage]);
 
   const addEntity = () => {
     const name = newName.trim();
@@ -103,17 +119,19 @@ export function AgentProcessPanel({
         </div>
 
         <div className="process-title">
-          <span>{stage === "searching" ? "DREAM CARTOGRAPHER" : "DREAM PARSER"}</span>
+          <span>{stage === "visualizing" ? "DREAM IMAGER" : stage === "searching" ? "DREAM CARTOGRAPHER" : "DREAM PARSER"}</span>
           <h2>
-            {stage === "searching"
+            {stage === "visualizing"
+              ? visualReady ? "梦境影像已生成" : "正在让这段梦慢慢显影……"
+              : stage === "searching"
               ? resultsReady ? "寻迹完成，请确认召回的记忆" : "正在循迹你的梦境地图……"
               : stage === "extracting" ? "这些意象提取得准确吗？" : "正在理解你的梦……"}
           </h2>
         </div>
 
         <div className="stage-track">
-          {[["understanding", "理解"], ["extracting", "提取"], ["searching", "循迹"]].map(([key, label], index) => {
-            const current = ["understanding", "extracting", "searching"].indexOf(stage);
+          {[["understanding", "理解"], ["extracting", "提取"], ["searching", "循迹"], ["visualizing", "成像"]].map(([key, label], index) => {
+            const current = ["understanding", "extracting", "searching", "visualizing"].indexOf(stage);
             return (
               <div key={key} className={current >= index ? "done" : ""}>
                 <i>{current > index ? <Check size={10} /> : index + 1}</i>
@@ -223,7 +241,10 @@ export function AgentProcessPanel({
                     <div className="result-heading"><span>召回的相似梦境</span><small>RAG TOP 2</small></div>
                     {[dreams[3], dreams[4]].map((dream, index) => (
                       <article key={dream.id}>
-                        <span className={`recall-thumb art-${dream.image}`}><i /></span>
+                        <span className={`recall-thumb art-${dream.image} ${dream.imagePath ? "has-image" : ""}`}>
+                          <DreamArtworkImage dream={dream} />
+                          <i />
+                        </span>
                         <p><strong>{dream.title}</strong><small>{dream.summary}</small></p>
                         <em>{index === 0 ? "92%" : "76%"}</em>
                       </article>
@@ -259,9 +280,71 @@ export function AgentProcessPanel({
                     })}
                   </section>
                   <button className="primary-button process-confirm search-confirm" onClick={onConfirmSearch}>
-                    确认实体并加入 Dream Map <ChevronRight size={15} />
+                    确认寻迹结果，开始成像 <ChevronRight size={15} />
                   </button>
                 </motion.div>
+              )}
+            </motion.div>
+          )}
+
+          {stage === "visualizing" && (
+            <motion.div
+              key="visualizing"
+              className={`visualization-review ${visualReady ? "is-ready" : "is-loading"}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+            >
+              {!visualReady ? (
+                <div className="visualization-loading-card" role="status" aria-label="梦境影像生成中">
+                  <div className="visualization-portal" aria-hidden="true">
+                    <span className="visualization-orbit visualization-orbit-one" />
+                    <span className="visualization-orbit visualization-orbit-two" />
+                    <span className="visualization-scan" />
+                    <ImageIcon size={28} strokeWidth={1.1} />
+                  </div>
+                  <p className="visualization-loading-copy">
+                    <strong>梦境影像生成中</strong>
+                    <span>正在重构记忆中的光线与空间</span>
+                  </p>
+                  <div className="visualization-progress" aria-hidden="true">
+                    <i />
+                  </div>
+                  <div className="visualization-tasks" aria-hidden="true">
+                    <span><Sparkles size={11} /> 匹配梦境意象</span>
+                    <span><Waves size={11} /> 调和情绪色彩</span>
+                    <span><ImageIcon size={11} /> 重构记忆画面</span>
+                  </div>
+                  <small>海上的学校 · 蓝色走廊 · 童年朋友 · 红色雨伞</small>
+                </div>
+              ) : (
+                <motion.figure
+                  className="generated-dream-card"
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.8, ease: "easeOut" }}
+                >
+                  <span className="generated-dream-media">
+                    <DreamArtworkImage dream={dream} alt={`${dream.title}的梦境影像`} />
+                    <i aria-hidden="true" />
+                  </span>
+                  <figcaption>
+                    <span>NEW DREAM VISUAL</span>
+                    <strong>{dream.title}</strong>
+                    <p>{dream.summary}</p>
+                  </figcaption>
+                </motion.figure>
+              )}
+              {visualReady && (
+                <motion.button
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35 }}
+                  className="primary-button process-confirm visualization-confirm"
+                  onClick={onConfirmVisualization}
+                >
+                  确认影像并加入 Dream Map <ChevronRight size={15} />
+                </motion.button>
               )}
             </motion.div>
           )}

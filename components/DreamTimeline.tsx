@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { dreams, formatChineseDate, demoScenario } from "@/lib/dream-data";
 import type { Dream } from "@/types/dream";
+import { DreamArtworkImage } from "./DreamArtworkImage";
 
 const emotionColors: Record<string, string> = {
   怀念: "#aab6ff",
@@ -40,7 +41,8 @@ export function DreamTimeline({ selectedDreamId, showNewDream, onSelect }: Props
             className={`timeline-item ${selectedDreamId === dream.id ? "active" : ""}`}
             onClick={() => onSelect(dream)}
           >
-            <span className={`timeline-thumb art-${dream.image}`} aria-hidden="true">
+            <span className={`timeline-thumb art-${dream.image} ${dream.imagePath ? "has-image" : ""}`} aria-hidden="true">
+              <DreamArtworkImage dream={dream} />
               <i />
             </span>
             <span className="timeline-copy">
